@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS users (
     name VARCHAR(100),
     nickname VARCHAR(50) NOT NULL UNIQUE,
     phone_number VARCHAR(20) UNIQUE, 
-    number_area VARCHAR(32),
+    phonenumber_area VARCHAR(32),
     password VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     timezone VARCHAR(32) NOT NULL DEFAULT 'Etc/UTC',
@@ -104,6 +104,8 @@ CREATE TABLE IF NOT EXISTS workspaces (
 CREATE TABLE IF NOT EXISTS workspace_members (
     user_id BIGINT NOT NULL,
     workspace_id BIGINT NOT NULL,
+    username VARCHAR(50),
+    email VARCHAR(255),
     role VARCHAR(50) NOT NULL DEFAULT 'MEMBER' CHECK (role IN ('ADMIN', 'OWNER', 'MEMBER', 'GUEST')),
     status VARCHAR(50) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'INVITED', 'DEACTIVATED', 'ARCHIVED')),
     joined_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
