@@ -52,28 +52,32 @@ workspace_id -> workspace_name, workspace_description;
 - Найвища НФ: [...]
 
 #### Users (Viktoriia Umanets)
+
+- Відповідає 1НФ та 2НФ;
+- id;
+- Всі колонки залежать від повного ключа. Окрім phonenumber_area, яка має транзитивну залежність від неключової колонки phone_number;
+- 2НФ;
+- Порушення 3НФ через залежність phonenumber_area від неключової колонки phone_number (код регіону вже визначається номером телефону);
+- phone_number -> phonenumber_area;
+
+#### Workspaces (Viktoriia Umanets)
+
 - Відповідає 1НФ, 2НФ та 3НФ;
 - id;
-- Всі колонки залежать від повного ключа. Унікальні колонки email та nickname є потенційними ключами, залежностей між неключовими колонками немає;
+- Всі колонки залежать від повного ключа, залежностей між неключовими колонками всередині таблиці немає;
 - 3НФ;
-- Порушень немає (за умови, що колонка name зберігає відображуване ім'я, а не ПІБ);
-- Немає;
+- Порушень НФ всередині таблиці немає, але колонка owner_id дублює власника з таблиці workspace_members (OWNER). Потрібно прибрати owner_id та залишити один запис із роллю 'OWNER' у workspace_members;
+- id -> owner_id (дублює запис із роллю 'OWNER' у таблиці workspace_members);
 
-#### Tasks (Viktoriia Umanets)
-- Відповідає 1НФ та 2НФ;
-- id;
-- Всі колонки залежать від повного ключа. Окрім workspace_id, яка при заданій категорії має залежність від неключової колонки category_id;
-- 2НФ;
-- Порушення 3НФ через залежність workspace_id від category_id (таблиця task_categories вже містить workspace_id, що створює ризик аномалії);
-- category_id -> workspace_id (через таблицю task_categories);
+#### WorkspaceMembers (Viktoriia Umanets)
 
-#### TaskCategory (Viktoriia Umanets)
-- Відповідає 1НФ та 2НФ;
-- id;
-- Всі колонки залежать від повного ключа. Окрім user_id, яка при заданому workspace_id має залежність від неключової колонки workspace_id;
-- 2НФ;
-- Порушення 3НФ через залежність user_id від workspace_id (таблиця workspaces вже містить owner_id, що дублює власника та створює ризик аномалії);
-- workspace_id -> user_id (через workspaces.owner_id);
+- Відповідає 1НФ;
+- (user_id, workspace_id);
+- Колонки role, status та joined_at залежать від повного композитного ключа (user_id, workspace_id). Окрім username та email, які мають залежність лише від частини ключа user_id;
+- 1НФ;
+- Порушення 2НФ через часткову залежність неключових колонок username та email від частини композитного ключа user_id (дані користувача дублюються з таблиці users);
+- user_id -> username, email;
+
 
 
 Найвища НФ: [...]
