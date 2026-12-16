@@ -9,7 +9,7 @@ TableName (Ім'я Прізвище)
 - функціональні залежності (наприклад, user_id -> timezone у таблиці habits або порушення 3НФ).
 ```
 
-Habits (Yehor Romanov)
+#### Habits (Yehor Romanov)
 - Не відповідає жодній нормальній формі;
 - `id`;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім `timezones`, яка має функціональну залежність від колонки `creator_id`;
@@ -17,7 +17,7 @@ Habits (Yehor Romanov)
 - Колонка frequency_days порушує 1НФ, бо зберігає список з декількох елементів; Порушення 3НФ через колонку `timezones`, залежить від неключової колонки `creator_id`;
 - `user_id` -> `timezone`;
 
-HabitsCategories (Yehor Romanov)
+#### HabitsCategories (Yehor Romanov)
 - Відповідає 1НФ, 2НФ та 3НФ;
 - `id`;
 - Так як `id` не композитний, то всі колонки залежать від повного ключа.
@@ -25,7 +25,7 @@ HabitsCategories (Yehor Romanov)
 - Порушень немає;
 - Немає
 
-HabitsCompletions (Yehor Romanov)
+#### HabitsCompletions (Yehor Romanov)
 - Відповідає 1НФ та 2НФ;
 - id;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім local_timestamp, яка обчислюється з timezone звички, тобто має функціональну залежність від неключових колонок completed_at та habit_id;
