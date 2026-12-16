@@ -98,11 +98,21 @@ workspace_id -> workspace_name, workspace_description;
 
 **Проблеми, що перешкоджають дотриманню 2НФ:**
 
-**Як виправити:**
+- Порушення 2НФ через username та email у WorkspaceMembers (Viktoriia Umanets)
 
-**ALTER TABLE:**
+#### Порушення 2НФ через username та email у WorkspaceMembers (Viktoriia Umanets)
 
-**Що було змінено:**
+**Опис:** username та email залежать лише від частини композитного ключа user_id. Це дублює дані з users і створює ризик розсинхронізації
+
+**Як виправити:** видалити username та email з WorkspaceMembers, оскільки їх можна отримати з users за user_id
+
+```sql
+ALTER TABLE workspace_members
+DROP COLUMN username,
+DROP COLUMN email;
+```
+
+**Що було змінено:** видалено колонки username та email з WorkspaceMembers
 
 ## Крок 3 -> 3НФ
 
