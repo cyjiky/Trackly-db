@@ -83,15 +83,45 @@ workspace_id -> workspace_name, workspace_description;
 ## Крок 1 -> 1НФ
 
 **Проблеми, що перешкоджають дотриманню 1НФ:**
-- ProblemExample (Name Surname)
+- Порушення 1НФ для **Habits** через `frequency_days` (Yehor Romanov)
 
-#### ProblemExample (Name Surname)
+#### Порушення 1НФ для **Habits** через `frequency_days` (Yehor Romanov)
+
+**Oпис:** колонка `frequency_days` порушує 1НФ, бо, комірка перетину довільної колонки та рядку має декілька значень. Тобто, у неї записується список.
 
 **Як виправити:**
+Створити нову таблицю WeekDays та допоміжну HabitsWeekDays для зв'язку M2M (щоб виключити дублюваня даних).
+Це дозволить позбавитися списків та дублювання назв днів тижня.
 
-**ALTER TABLE:**
+```sql
+CREATE TABLE IF NOT EXISTS weekdays (
+    weekday SMALLINT NOT NULL PRIMARY KEY,
+    name VARCHAR(9) NOT NULL
+);
 
-**Що було змінено:** порівняння старого та нового стану.
+CREATE TABLE IF NOT EXISTS habit_weekdays (
+    habit_id BIGINT NOT NULL REFERENCES habits (id) ON DELETE CASCADE,
+    weekday SMALLINT NOT NULL REFERENCES weekdays (weekday) ON DELETE CASCADE,
+
+    PRIMARY KEY (habit_id, weekday)
+);
+
+INSERT INTO weekdays (
+    weekday, name
+) VALUES
+    (1, 'Monday'),
+    (2, 'Tuesday'),
+    (3, 'Wednesday'),
+    (4, 'Thursday'),
+    (5, 'Friday'),
+    (6, 'Saturday'),
+    (7, 'Sunday');
+
+ALTER TABLE habits
+DROP COLUMN frequency_days;
+```
+
+**Що було змінено:** додано дві нові таблиці Weekdays та HabitWeekdays, прибрано колонку `frequency_days` в habits. Додано в WeekDays дані про дні тижнів.
 
 
 ## Крок 2 -> 2НФ
