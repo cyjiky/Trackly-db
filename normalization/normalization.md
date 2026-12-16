@@ -79,25 +79,61 @@ workspace_id -> workspace_name, workspace_description;
 Найвища НФ: [...]
 
 > Пояснення
-
 ## Крок 1 -> 1НФ
-
 **Проблеми, що перешкоджають дотриманню 1НФ:**
-- ProblemExample (Name Surname)
-
-#### ProblemExample (Name Surname)
-
-**Як виправити:**
-
-**ALTER TABLE:**
-
-**Що було змінено:** порівняння старого та нового стану.
-
 
 ## Крок 2 -> 2НФ
-
 **Проблеми, що перешкоджають дотриманню 2НФ:**
 
 ## Крок 3 -> 3НФ
-
 **Проблеми, що перешкоджають дотриманню 3НФ:**
+- Дублювання даних про workspace у `task_categories` 
+- Зберігання назви пріоритету `priority_name` у `tasks`
+
+#### Дублювання даних про workspace у `task_categories`
+**Опис:**
+У таблиці `task_categories` зберігаються колонки `workspace_name` та `workspace_description`, які залежать від неключової колонки `workspace_id`, а не напряму від `id`. Це створює транзитивну залежність `id` -> `workspace_id` -> (`workspace_name`, `workspace_description`) та дублює дані з таблиці `workspaces`.
+
+**Як виправити:**
+Видалити колонки `workspace_name` та `workspace_description` з таблиці `task_categories`, оскільки ці дані вже зберігаються у таблиці `workspaces` і доступні через зовнішній ключ `workspace_id`.
+
+```sql
+ALTER TABLE task_categories
+    DROP COLUMN workspace_name,
+    DROP COLUMN workspace_description;
+
+```
+
+**Що було змінено:**
+- Було: `task_categories` містила зайві поля `workspace_name` та `workspace_description`, що призводило до аномалій оновлення при зміні назви чи опису workspace.
+- Стало: у `task_categories` залишився лише зовнішній ключ `workspace_id`, який посилається на `workspaces(id)`. Таблиця відповідає 3НФ.
+
+#### Зберігання назви пріоритету `priority_name` у `tasks`
+**Опис:**
+У таблиці `tasks` поруч із числовим кодом `priority` зберігається текстова назва `priority_name`. Виникає транзитивна залежність `id` -> `priority` -> `priority_name`, через що назви пріоритетів дублюються в кожному рядку.
+
+**Як виправити:**
+Винести пріоритети в окрему таблицю-довідник `task_priorities`, перенести туди унікальні пари значень, видалити `priority_name` з `tasks` та зв'язати таблиці через зовнішній ключ `priority_id`.
+
+```sql
+CREATE TABLE IF NOT EXISTS task_priorities (
+    id INTEGER PRIMARY KEY CHECK (id > 0),
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO task_priorities (id, name)
+SELECT DISTINCT priority, priority_name
+FROM tasks
+WHERE priority IS NOT NULL AND priority_name IS NOT NULL;
+
+ALTER TABLE tasks DROP COLUMN priority_name;
+ALTER TABLE tasks RENAME COLUMN priority TO priority_id;
+ALTER TABLE tasks
+    ADD CONSTRAINT fk_tasks_priority
+    FOREIGN KEY (priority_id) REFERENCES task_priorities(id) ON DELETE SET NULL;
+
+```
+
+**Що було змінено:**
+- Було: `tasks` зберігала одночасно `priority` та `priority_name`, що порушувало 3НФ і створювало ризик розсинхронізації назв пріоритетів.
+- Стало: створено окрему таблицю `task_priorities(id, name)`, а в `tasks` залишився лише зовнішній ключ `priority_id`. Таблиця відповідає 3НФ.
