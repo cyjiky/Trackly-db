@@ -118,8 +118,18 @@ DROP COLUMN email;
 
 **Проблеми, що перешкоджають дотриманню 3НФ:**
 
-**Як виправити:**
+- Порушення 3НФ через phonenumber_area у Users (Viktoriia Umanets)
+- Дублювання owner_id у Workspaces (Viktoriia Umanets)
 
-**ALTER TABLE:**
+#### Порушення 3НФ через phonenumber_area у Users (Viktoriia Umanets)
 
-**Що було змінено:**
+**Опис:** phonenumber_area транзитивно залежить від неключової колонки phone_number. Код регіону вже є в номері телефону, що створює дублювання даних
+
+**Як виправити:** видалити phonenumber_area з Users, оскільки регіон визначається з phone_number
+
+```sql
+ALTER TABLE users
+DROP COLUMN phonenumber_area;
+```
+
+**Що було змінено:** видалено колонку phonenumber_area з Users
