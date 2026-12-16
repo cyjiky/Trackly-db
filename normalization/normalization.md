@@ -87,10 +87,10 @@ workspace_id -> workspace_name, workspace_description;
 
 ## Крок 3 -> 3НФ
 **Проблеми, що перешкоджають дотриманню 3НФ:**
-- Дублювання даних про workspace у `task_categories` 
-- Зберігання назви пріоритету `priority_name` у `tasks`
+- Дублювання даних про workspace у `task_categories` (Kirill Prokoptsov)
+- Зберігання назви пріоритету `priority_name` у `tasks`(Kirill Prokoptsov)
 
-#### Дублювання даних про workspace у `task_categories`
+#### Дублювання даних про workspace у `task_categories` (Kirill Prokoptsov)
 **Опис:**
 У таблиці `task_categories` зберігаються колонки `workspace_name` та `workspace_description`, які залежать від неключової колонки `workspace_id`, а не напряму від `id`. Це створює транзитивну залежність `id` -> `workspace_id` -> (`workspace_name`, `workspace_description`) та дублює дані з таблиці `workspaces`.
 
@@ -108,7 +108,7 @@ ALTER TABLE task_categories
 - Було: `task_categories` містила зайві поля `workspace_name` та `workspace_description`, що призводило до аномалій оновлення при зміні назви чи опису workspace.
 - Стало: у `task_categories` залишився лише зовнішній ключ `workspace_id`, який посилається на `workspaces(id)`. Таблиця відповідає 3НФ.
 
-#### Зберігання назви пріоритету `priority_name` у `tasks`
+#### Зберігання назви пріоритету `priority_name` у `tasks` (Kirill Prokoptsov)
 **Опис:**
 У таблиці `tasks` поруч із числовим кодом `priority` зберігається текстова назва `priority_name`. Виникає транзитивна залежність `id` -> `priority` -> `priority_name`, через що назви пріоритетів дублюються в кожному рядку.
 
