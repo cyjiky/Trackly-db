@@ -10,6 +10,7 @@ TableName (Ім'я Прізвище)
 ```
 
 #### Habits (Yehor Romanov)
+
 - Не відповідає жодній нормальній формі;
 - `id`;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім `timezones`, яка має функціональну залежність від колонки `creator_id`;
@@ -18,6 +19,7 @@ TableName (Ім'я Прізвище)
 - `user_id` -> `timezone`;
 
 #### HabitsCategories (Yehor Romanov)
+
 - Відповідає 1НФ, 2НФ та 3НФ;
 - `id`;
 - Так як `id` не композитний, то всі колонки залежать від повного ключа.
@@ -26,6 +28,7 @@ TableName (Ім'я Прізвище)
 - Немає
 
 #### HabitsCompletions (Yehor Romanov)
+
 - Відповідає 1НФ та 2НФ;
 - id;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім local_timestamp, яка обчислюється з timezone звички, тобто має функціональну залежність від неключових колонок completed_at та habit_id;
@@ -34,14 +37,16 @@ TableName (Ім'я Прізвище)
 - `habit_id` -> `local_timestamp`; `habit_id` -> `timezone` (через таблицю `habits`);
 
 #### TaskCategories (Kirill Prokoptsov)
+
 - Відповідає 1НФ та 2НФ;
 - id;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім workspace_name та workspace_description, які мають функціональну залежність від неключової колонки workspace_id;
 - 2НФ;
 - Порушення 3НФ через колонки workspace_name та workspace_description, залежать від неключової колонки workspace_id та дублюють дані з workspaces;
-workspace_id -> workspace_name, workspace_description;
+  workspace_id -> workspace_name, workspace_description;
 
 #### Tasks (Kirill Prokoptsov)
+
 - Відповідає 1НФ та 2НФ;
 - id;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім priority_name, яка має функціональну залежність від неключової колонки priority;
@@ -77,8 +82,6 @@ workspace_id -> workspace_name, workspace_description;
 - 1НФ;
 - Порушення 2НФ через часткову залежність неключових колонок username та email від частини композитного ключа user_id (дані користувача дублюються з таблиці users);
 - user_id -> username, email;
-
-
 
 Найвища НФ: [...]
 
@@ -133,3 +136,20 @@ DROP COLUMN phonenumber_area;
 ```
 
 **Що було змінено:** видалено колонку phonenumber_area з Users
+
+#### Дублювання owner_id у Workspaces (Viktoriia Umanets)
+
+**Опис:** owner_id дублює власника з workspace_members (роль 'OWNER'). Це створює ризик розсинхронізації даних
+
+**Як виправити:** видалити owner_id з Workspaces та залишити лише один запис із роллю 'OWNER' на простір у WorkspaceMembers
+
+```sql
+ALTER TABLE workspaces
+DROP COLUMN owner_id;
+
+CREATE UNIQUE INDEX uq_workspace_owner
+ON workspace_members(workspace_id)
+WHERE role = 'OWNER';
+```
+
+**Що було змінено:** видалено owner_id з Workspaces та додано частковий унікальний індекс на роль 'OWNER' у WorkspaceMembers

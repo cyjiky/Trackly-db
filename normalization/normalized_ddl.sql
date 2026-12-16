@@ -12,13 +12,10 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE TABLE IF NOT EXISTS workspaces (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    owner_id BIGINT NOT NULL,
     name VARCHAR(100) NOT NULL,
     description TEXT,
     status VARCHAR(50) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'ARCHIVED', 'SUSPENDED')),
-    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-
-    FOREIGN KEY (owner_id) REFERENCES users(id)
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 
@@ -33,3 +30,7 @@ CREATE TABLE IF NOT EXISTS workspace_members (
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (workspace_id) REFERENCES workspaces(id)
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_workspace_owner
+    ON workspace_members (workspace_id)
+    WHERE role = 'OWNER';
