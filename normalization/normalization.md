@@ -128,6 +128,21 @@ DROP COLUMN frequency_days;
 
 **Проблеми, що перешкоджають дотриманню 2НФ:**
 
+
 ## Крок 3 -> 3НФ
 
 **Проблеми, що перешкоджають дотриманню 3НФ:**
+- Порушення 3НФ через `local_timestamp` у HabitsCompletions (Yehor Romanov)
+
+#### Порушення 3НФ через `local_timestamp` у HabitsCompletions (Yehor Romanov)
+
+**Oпис:** `local_timestamp` є похідною колонки `timezone` у habits, що є залежність від неключової колонки. Це дублювання даних, що спричиняє десинхронізацію при зміні `timezone` лише у habits.
+
+**Як виправити:** якщо `local_timestamp` можна легко отримати з `habits.timezone`, її варто видалити з таблиці HabitsCompletions.
+
+```sql
+ALTER TABLE habit_completions
+DROP COLUMN local_timestamp;
+```
+
+**Що було змінено:** видалено колонку `local_timestamp` з HabitsCompletions.
