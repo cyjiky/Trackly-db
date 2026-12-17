@@ -15,8 +15,7 @@ TableName (Ім'я Прізвище)
 - `id`;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім `timezones`, яка має функціональну залежність від колонки `creator_id`;
 - Не відповідає жодній нормальній формі;
-- Колонка frequency_days порушує 1НФ, бо зберігає список з декількох елементів; Порушення 3НФ через колонку `timezones`, залежить від неключової колонки `creator_id`;
-- `user_id` -> `timezone`;
+- ФЗ: `id -> name, description, creator_id, category_id, timezone, frequency_days, status, start_day, end_day, created_at, deleted_at, updated_at`; Порушення 3НФ: `id -> creator_id -> timezone`. `frequency_days` порушує 1НФ, бо зберігає масив кількох елементів;
 
 #### HabitsCategories (Yehor Romanov)
 
@@ -24,8 +23,7 @@ TableName (Ім'я Прізвище)
 - `id`;
 - Так як `id` не композитний, то всі колонки залежать від повного ключа.
 - 3НФ;
-- Порушень немає;
-- Немає
+- ФЗ: `id -> user_id, name, color, created_at, deleted_at, updated_at`; Порушень 3НФ немає;
 
 #### HabitsCompletions (Yehor Romanov)
 
@@ -33,8 +31,7 @@ TableName (Ім'я Прізвище)
 - id;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім local_timestamp, яка обчислюється з timezone звички, тобто має функціональну залежність від неключових колонок completed_at та habit_id;
 - 2НФ;
-- Порушення 3НФ через колонку `local_timestamp`, вона є похідною від `habits.timezone`, а отже дублює дані та може потребувати синхронізації при зміні `habits.timezone`;
-- `habit_id` -> `local_timestamp`; `habit_id` -> `timezone` (через таблицю `habits`);
+- ФЗ: `id -> habit_id, local_timestamp, completed_at, actual_value, note, status`; Порушення 3НФ: `habit_id, completed_at -> local_timestamp`, де `local_timestamp` є похідною від `habits.timezone`;
 
 #### TaskCategories (Kirill Prokoptsov)
 
@@ -42,8 +39,7 @@ TableName (Ім'я Прізвище)
 - id;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім workspace_name та workspace_description, які мають функціональну залежність від неключової колонки workspace_id;
 - 2НФ;
-- Порушення 3НФ через колонки workspace_name та workspace_description, залежать від неключової колонки workspace_id та дублюють дані з workspaces;
-  workspace_id -> workspace_name, workspace_description;
+- ФЗ: `id -> user_id, workspace_id, workspace_name, workspace_description, name, color, created_at, deleted_at, updated_at`; Порушення 3НФ: `workspace_id -> workspace_name, workspace_description`;
 
 #### Tasks (Kirill Prokoptsov)
 
@@ -51,9 +47,7 @@ TableName (Ім'я Прізвище)
 - id;
 - Так як id не композитний, то всі колонки залежать від повного ключа. Окрім priority_name, яка має функціональну залежність від неключової колонки priority;
 - 2НФ;
-- Порушення 3НФ через колонку priority_name, залежить від неключової колонки priority, що створює дублювання назв пріоритетів;
-
-- priority -> priority_name;
+- ФЗ: `id -> name, description, status, priority, priority_name, creator_id, assignee_id, workspace_id, category_id, created_at, deadline, deleted_at, updated_at`; Порушення 3НФ: `priority -> priority_name`;
 - Найвища НФ: [...]
 
 #### Users (Viktoriia Umanets)
@@ -62,17 +56,15 @@ TableName (Ім'я Прізвище)
 - id;
 - Всі колонки залежать від повного ключа. Окрім phonenumber_area, яка має транзитивну залежність від неключової колонки phone_number;
 - 2НФ;
-- Порушення 3НФ через залежність phonenumber_area від неключової колонки phone_number (код регіону вже визначається номером телефону);
-- phone_number -> phonenumber_area;
+- ФЗ: `id -> name, nickname, phone_number, phonenumber_area, password, email, timezone, created_at`; Порушення 3НФ: `phone_number -> phonenumber_area`;
 
 #### Workspaces (Viktoriia Umanets)
 
-- Відповідає 1НФ, 2НФ та 3НФ;
+- Відповідає 1НФ, 2НФ;
 - id;
 - Всі колонки залежать від повного ключа, залежностей між неключовими колонками всередині таблиці немає;
-- 3НФ;
-- Порушень НФ всередині таблиці немає, але колонка owner_id дублює власника з таблиці workspace_members (OWNER). Потрібно прибрати owner_id та залишити один запис із роллю 'OWNER' у workspace_members;
-- id -> owner_id (дублює запис із роллю 'OWNER' у таблиці workspace_members);
+- 2НФ;
+- ФЗ: `id -> owner_id, name, description, status, created_at`; Порушення 3НФ на рівні зв'язку таблиць: `owner_id` дублює власника з `workspace_members` (`role = 'OWNER'`);
 
 #### WorkspaceMembers (Viktoriia Umanets)
 
@@ -80,12 +72,10 @@ TableName (Ім'я Прізвище)
 - (user_id, workspace_id);
 - Колонки role, status та joined_at залежать від повного композитного ключа (user_id, workspace_id). Окрім username та email, які мають залежність лише від частини ключа user_id;
 - 1НФ;
-- Порушення 2НФ через часткову залежність неключових колонок username та email від частини композитного ключа user_id (дані користувача дублюються з таблиці users);
-- user_id -> username, email;
+- ФЗ: `(user_id, workspace_id) -> role, status, joined_at, username, email`; Часткова залежність: `user_id -> username, email`, що порушує 2НФ і 3НФ;
 
-Найвища НФ: [...]
+Найвища НФ: Немає
 
-> Пояснення
 ## Крок 1 -> 1НФ
 **Проблеми, що перешкоджають дотриманню 1НФ:**
 
