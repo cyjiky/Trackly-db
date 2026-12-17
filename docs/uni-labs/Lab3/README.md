@@ -90,23 +90,6 @@
 
 ---
 
-<!-- #### Результати виконання
-
-Всі скріншоти підтвердження успішного виконання запитів збережено в папці [`./img`](./img/):
-
-| Таблиця / Операція | Скріншот | Короткий опис |
-| :--- | :---: | :--- |
-| **`users`** | ![users](./img/users.png) | Перевірка INSERT/UPDATE користувачів |
-| **`workspaces`** | ![workspaces](./img/workspaces.png) | Створення та модифікація просторів |
-| **`task_categories`** | ![task_categories](./img/task_categories.png) | Категорії завдань |
-| **`tasks`** | ![tasks](./img/tasks.png) | Завдання та їхні статуси |
-| **`workspace_members`** | ![workspace_members](./img/workspace_members.png) | Оновлення ролей учасників |
-| **`habits_categories`** | ![habits_categories](./img/habits_categories.png) | Категорії звичок |
-| **`habits`** | ![habits](./img/habits.png) | Звички з графіками та статусами |
-| **`habit_completions`** | ![habit_completions](./img/habit_completions.png) | Журнал виконань звичок |  -->
-
----
-
 ### Висновок
 
 У ході виконання лабораторної роботи:
