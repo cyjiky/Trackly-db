@@ -11,10 +11,12 @@
 
 | Комміт/PR | Автор |
 | --------- | ----- |
-| [PR]()    | ----- |
-| [PR]()    | ----- |
-| [PR]()    | ----- |
-
+| [PR](https://github.com/cyjiky/Trackly-db/pull/17)    | Кірілл Прокопцов |
+| [PR](https://github.com/cyjiky/Trackly-db/pull/20)    | Кірілл Прокопцов |
+| [PR](https://github.com/cyjiky/Trackly-db/pull/18)    | Єгор Романов     |
+| [PR](https://github.com/cyjiky/Trackly-db/pull/21)    | Єгор Романов     |
+| [PR](https://github.com/cyjiky/Trackly-db/pull/19)    | Вікторія Уманець |
+| [PR](https://github.com/cyjiky/Trackly-db/pull/22)    | Вікторія Уманець |
 
 ### Корисні посилання
 
