@@ -14,9 +14,6 @@
 ## Технологічний стек
 
 - **СУБД:** [PostgreSQL](https://www.postgresql.org/)
-<!-- - **ORM та міграції:** ---
-- **Контейнеризація:** ---
-- **Адміністрування БД:** --- -->
 - **Моделювання та документація:** [Mermaid](https://mermaid.js.org/intro/), [Markdown](https://www.markdownguide.org)
 
 ## Модель даних
@@ -71,8 +68,6 @@ Trackly-db/
 - **`dev`** — основна інтеграційна гілка розробки
 - **`docs`** / **`lab-N`** — тематичні гілки для конкретних лабораторних робіт та документації
 - **`dev_<author>`** (`dev_vu`, `dev_yr`, `dev_kp`) — персональні робочі гілки авторів, зміни з яких вливаються через Pull Requests
-
-Детальніше про гілкування та візуалізацію Git Graph у [docs/uni-labs/README.md](docs/uni-labs/README.md#модель-розгалуження-git-branching-strategy).
 
 ---
 
