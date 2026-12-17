@@ -34,11 +34,6 @@ SET actual_value = 40, note = 'Ran 6 kilometers'
 WHERE habit_id = 3 AND local_timestamp = CURRENT_DATE + TIME '07:30:00'
 RETURNING *;
 
--- UPDATE habit_completions
--- SET status = 'SKIPPED', actual_value = NULL, note = 'Skipped today'
--- WHERE habit_id = 1 AND local_timestamp = CURRENT_DATE + TIME '07:30:00'
--- RETURNING *;
-
 SELECT * FROM habits; -- Inspect the changes --
 
 --- DELETE ---
